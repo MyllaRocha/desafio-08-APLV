@@ -1,0 +1,85 @@
+<div
+  class="carousel"
+  role="region"
+  aria-roledescription="carrossel"
+  aria-label="Fotos de famílias e cuidado infantil"
+  (mouseenter)="pararAutoplay()"
+  (mouseleave)="iniciarAutoplay()"
+  (focusin)="pararAutoplay()"
+  (focusout)="iniciarAutoplay()"
+>
+  <div
+    class="carousel-track"
+    [style.transform]="
+      'translateX(-' +
+      indiceAtual * 100 +
+      '%)'
+    "
+  >
+    @for (
+      slide of slides;
+      track slide.imagem
+    ) {
+      <div class="carousel-slide">
+        <img
+          [src]="slide.imagem"
+          [alt]="slide.alt"
+        >
+
+        <div class="carousel-caption">
+          <p>
+            {{ slide.legenda }}
+          </p>
+        </div>
+      </div>
+    }
+  </div>
+
+  <button
+    type="button"
+    class="carousel-arrow prev"
+    aria-label="Slide anterior"
+    (click)="anterior()"
+  >
+    ‹
+  </button>
+
+  <button
+    type="button"
+    class="carousel-arrow next"
+    aria-label="Próximo slide"
+    (click)="proximo()"
+  >
+    ›
+  </button>
+
+  <div
+    class="carousel-dots"
+    role="tablist"
+    aria-label="Selecionar slide"
+  >
+    @for (
+      slide of slides;
+      track slide.imagem;
+      let indice = $index
+    ) {
+      <button
+        type="button"
+        role="tab"
+        [attr.aria-label]="
+          'Ir para o slide ' +
+          (indice + 1)
+        "
+        [attr.aria-selected]="
+          indiceAtual === indice
+        "
+        [attr.aria-current]="
+          indiceAtual === indice
+            ? 'true'
+            : null
+        "
+        (click)="irPara(indice)"
+      ></button>
+    }
+  </div>
+</div>

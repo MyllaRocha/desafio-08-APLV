@@ -1,0 +1,164 @@
+<div class="auth-shell">
+  <div class="auth-visual">
+    <div class="brand-mark">
+      <img
+        src="img/logo-aplv.jpg"
+        alt="Logo Conecta APLV"
+      >
+
+      <span>
+        Conecta APLV
+      </span>
+    </div>
+
+    <img
+      src="img/familia-inicial.png"
+      alt="Profissional de saúde cuidando do bebê no colo da mãe."
+    >
+
+    <blockquote>
+      “Quase lá! Defina sua nova senha.”
+    </blockquote>
+  </div>
+
+  <div class="auth-form-side">
+    <div class="auth-card">
+      <div class="recover-steps">
+        <span></span>
+
+        <span class="is-active"></span>
+      </div>
+
+      <h1>Nova senha</h1>
+
+      <p>
+        Escolha uma nova senha para sua conta.
+      </p>
+
+      @if (!emailRecuperacao) {
+        <div class="notice notice--warn recovery-warning">
+          <span aria-hidden="true">
+            ⚠️
+          </span>
+
+          <div>
+            <strong>
+              Nenhuma solicitação de
+              recuperação ativa.
+            </strong>
+
+            Volte para a etapa de
+
+            <a
+              class="link"
+              routerLink="/recuperar-senha"
+            >
+              recuperação de senha
+            </a>
+
+            e informe seu e-mail novamente.
+          </div>
+        </div>
+      }
+
+      <form
+        (ngSubmit)="abrirConfirmacao()"
+        novalidate
+      >
+        <div class="field">
+          <label for="novaSenha">
+            Nova senha
+          </label>
+
+          <input
+            type="password"
+            id="novaSenha"
+            name="novaSenha"
+            required
+            autocomplete="new-password"
+            [(ngModel)]="novaSenha"
+            [disabled]="!emailRecuperacao"
+          >
+
+          <span class="field-hint">
+            A senha deve ter pelo menos 8
+            caracteres, incluindo letras,
+            números e caracteres especiais.
+          </span>
+        </div>
+
+        <div class="field">
+          <label for="confirmarNovaSenha">
+            Confirmar nova senha
+          </label>
+
+          <input
+            type="password"
+            id="confirmarNovaSenha"
+            name="confirmarNovaSenha"
+            required
+            autocomplete="new-password"
+            [(ngModel)]="confirmarNovaSenha"
+            [disabled]="!emailRecuperacao"
+          >
+        </div>
+
+        @if (feedback) {
+          <p
+            class="nova-senha-error"
+            role="alert"
+          >
+            {{ feedback }}
+          </p>
+        }
+
+        <button
+          type="submit"
+          class="btn btn--primary btn--full"
+          [disabled]="!emailRecuperacao"
+        >
+          Salvar nova senha
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div
+  class="confirm-modal-backdrop"
+  [class.is-open]="modalAberto"
+>
+  <div
+    class="confirm-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="confirmTitle"
+  >
+    <h3 id="confirmTitle">
+      Confirmar alteração de senha?
+    </h3>
+
+    <p>
+      Deseja realmente salvar essa nova senha
+      para sua conta?
+    </p>
+
+    <div class="modal-actions">
+      <button
+        type="button"
+        class="btn btn--ghost btn--full"
+        (click)="cancelarAlteracao()"
+      >
+        Não
+      </button>
+
+      <button
+        type="button"
+        class="btn btn--primary btn--full"
+        (click)="confirmarAlteracao()"
+      >
+        Sim
+      </button>
+    </div>
+  </div>
+</div>

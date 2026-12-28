@@ -1,0 +1,16 @@
+:host {
+  display: block;
+}
+
+.recovery-warning {
+  margin-bottom: 1.4rem;
+}
+
+.nova-senha-error {
+  margin-bottom: 1rem;
+
+  color: #c4426b;
+
+  font-size: 0.85rem;
+  font-weight: 600;
+}

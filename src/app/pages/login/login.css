@@ -1,0 +1,14 @@
+:host {
+  display: block;
+}
+
+.login-feedback {
+  display: block;
+
+  margin-bottom: 1rem;
+
+  color: #c4426b;
+
+  font-size: 0.85rem;
+  font-weight: 600;
+}

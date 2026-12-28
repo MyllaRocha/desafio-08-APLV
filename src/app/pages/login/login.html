@@ -1,0 +1,126 @@
+<div class="auth-shell">
+  <div class="auth-visual">
+    <div class="brand-mark">
+      <img
+        src="img/logo-aplv.jpg"
+        alt="Logo Conecta APLV"
+      >
+
+      <span>
+        Conecta APLV
+      </span>
+    </div>
+
+    <img
+      src="img/familia-inicial.png"
+      alt="Pais sorrindo com o bebê no colo, em um ambiente acolhedor."
+    >
+
+    <blockquote>
+      “Juntos por uma infância mais segura.”
+    </blockquote>
+  </div>
+
+  <div class="auth-form-side">
+    <div class="auth-card">
+      <h1>
+        Bem-vindo(a) de volta
+      </h1>
+
+      <p>
+        Entre para acessar as informações e
+        serviços do Conecta APLV.
+      </p>
+
+      <form
+        (ngSubmit)="entrar()"
+        novalidate
+      >
+        <div
+          class="field"
+          [class.is-invalid]="
+            emailValido === false
+          "
+          [class.is-valid]="
+            emailValido === true
+          "
+        >
+          <label for="loginEmail">
+            E-mail
+          </label>
+
+          <input
+            type="email"
+            id="loginEmail"
+            name="loginEmail"
+            required
+            autocomplete="email"
+            [(ngModel)]="email"
+            (input)="validarEmail()"
+          >
+
+          <span class="field-error">
+            Digite um e-mail válido.
+          </span>
+        </div>
+
+        <div
+          class="field"
+          [class.is-invalid]="
+            feedback &&
+            !senha
+          "
+        >
+          <label for="loginSenha">
+            Senha
+          </label>
+
+          <input
+            type="password"
+            id="loginSenha"
+            name="loginSenha"
+            required
+            autocomplete="current-password"
+            [(ngModel)]="senha"
+          >
+
+          <span class="field-error">
+            Digite sua senha.
+          </span>
+        </div>
+
+        @if (feedback) {
+          <p
+            class="login-feedback"
+            role="alert"
+          >
+            {{ feedback }}
+          </p>
+        }
+
+        <button
+          type="submit"
+          class="btn btn--primary btn--full"
+        >
+          Entrar
+        </button>
+
+        <div class="form-foot">
+          <a
+            class="link"
+            routerLink="/recuperar-senha"
+          >
+            Esqueci minha senha
+          </a>
+
+          <a
+            class="link"
+            routerLink="/cadastro"
+          >
+            Cadastre-se
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

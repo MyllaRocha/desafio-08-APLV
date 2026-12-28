@@ -1,0 +1,180 @@
+<div class="a11y-wrap">
+  <button
+    type="button"
+    class="a11y-toggle"
+    aria-haspopup="true"
+    aria-controls="a11yPanel"
+    [attr.aria-expanded]="menuAberto"
+    (click)="alternarMenu()"
+  >
+    <span aria-hidden="true">
+      ♿
+    </span>
+
+    <span class="a11y-toggle-text">
+      Acessibilidade
+    </span>
+  </button>
+
+  <div
+    id="a11yPanel"
+    class="a11y-panel"
+    role="dialog"
+    aria-label="Opções de acessibilidade"
+    [class.is-open]="menuAberto"
+  >
+    <h4>Acessibilidade</h4>
+
+    <div class="a11y-row">
+      <span>Modo escuro</span>
+
+      <button
+        type="button"
+        class="switch"
+        aria-label="Alternar modo escuro"
+        [attr.aria-pressed]="
+          acessibilidade
+            .preferencias()
+            .tema === 'escuro'
+        "
+        (click)="
+          acessibilidade.toggleTema()
+        "
+      ></button>
+    </div>
+
+    <div class="a11y-row">
+      <span>Alto contraste</span>
+
+      <button
+        type="button"
+        class="switch"
+        aria-label="Alternar alto contraste"
+        [attr.aria-pressed]="
+          acessibilidade
+            .preferencias()
+            .contraste === 'alto'
+        "
+        (click)="
+          acessibilidade
+            .toggleContraste()
+        "
+      ></button>
+    </div>
+
+    <div class="a11y-row">
+      <span>
+        Tamanho da fonte
+      </span>
+
+      <div class="a11y-font-controls">
+        <button
+          type="button"
+          aria-label="Diminuir fonte"
+          title="Diminuir fonte"
+          (click)="
+            acessibilidade
+              .diminuirFonte()
+          "
+        >
+          A-
+        </button>
+
+        <button
+          type="button"
+          aria-label="Restaurar tamanho da fonte"
+          title="Restaurar fonte"
+          (click)="
+            acessibilidade
+              .restaurarFonte()
+          "
+        >
+          A
+        </button>
+
+        <button
+          type="button"
+          aria-label="Aumentar fonte"
+          title="Aumentar fonte"
+          (click)="
+            acessibilidade
+              .aumentarFonte()
+          "
+        >
+          A+
+        </button>
+      </div>
+    </div>
+
+    <div class="a11y-reading">
+      <span>
+        Ler página em voz alta
+      </span>
+
+      <div class="a11y-read-controls">
+        <button
+          type="button"
+          aria-label="Iniciar leitura da página"
+          (click)="
+            acessibilidade
+              .iniciarLeitura()
+          "
+        >
+          ▶ Ler
+        </button>
+
+        <button
+          type="button"
+          aria-label="Pausar ou continuar leitura"
+          (click)="
+            acessibilidade
+              .pausarOuContinuar()
+          "
+        >
+          @if (
+            acessibilidade
+              .leituraPausada()
+          ) {
+            ▶ Continuar
+          } @else {
+            ⏸ Pausar
+          }
+        </button>
+
+        <button
+          type="button"
+          aria-label="Parar leitura"
+          (click)="
+            acessibilidade
+              .pararLeitura()
+          "
+        >
+          ⏹ Parar
+        </button>
+      </div>
+
+      <div
+        class="a11y-read-status"
+        [class.is-active]="
+          acessibilidade
+            .leituraAtiva()
+        "
+        aria-live="polite"
+      >
+        <span
+          class="dot"
+          aria-hidden="true"
+        ></span>
+
+        @if (
+          acessibilidade
+            .leituraPausada()
+        ) {
+          Leitura pausada
+        } @else {
+          Leitura em andamento…
+        }
+      </div>
+    </div>
+  </div>
+</div>

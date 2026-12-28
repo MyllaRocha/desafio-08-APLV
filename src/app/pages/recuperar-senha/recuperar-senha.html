@@ -1,0 +1,129 @@
+<div class="auth-shell">
+  <div class="auth-visual">
+    <div class="brand-mark">
+      <img
+        src="img/logo-aplv.jpg"
+        alt="Logo Conecta APLV"
+      >
+
+      <span>
+        Conecta APLV
+      </span>
+    </div>
+
+    <img
+      src="img/familia-inicial.png"
+      alt="Pais com o bebê em consulta médica."
+    >
+
+    <blockquote>
+      “Vamos ajudar você a voltar a acessar
+      sua conta.”
+    </blockquote>
+  </div>
+
+  <div class="auth-form-side">
+    <div class="auth-card">
+      <div class="recover-steps">
+        <span
+          [class.is-active]="
+            !emailEnviado
+          "
+        ></span>
+
+        <span
+          [class.is-active]="
+            emailEnviado
+          "
+        ></span>
+      </div>
+
+      @if (!emailEnviado) {
+        <div class="form-step is-active">
+          <h1>Recuperar senha</h1>
+
+          <p>
+            Informe o e-mail cadastrado para
+            receber as instruções de
+            redefinição.
+          </p>
+
+          <form
+            (ngSubmit)="enviarInstrucoes()"
+            novalidate
+          >
+            <div class="field">
+              <label for="recuperarEmail">
+                E-mail
+              </label>
+
+              <input
+                type="email"
+                id="recuperarEmail"
+                name="recuperarEmail"
+                required
+                autocomplete="email"
+                [(ngModel)]="email"
+              >
+            </div>
+
+            @if (feedback) {
+              <p
+                class="recover-error"
+                role="alert"
+              >
+                {{ feedback }}
+              </p>
+            }
+
+            <button
+              type="submit"
+              class="btn btn--primary btn--full"
+            >
+              Enviar instruções
+            </button>
+
+            <div class="form-foot">
+              <a
+                class="link"
+                routerLink="/login"
+              >
+                Voltar para o login
+              </a>
+            </div>
+          </form>
+        </div>
+      } @else {
+        <div class="form-step is-active">
+          <h1>E-mail enviado</h1>
+
+          <div class="notice notice--info">
+            <span aria-hidden="true">
+              📩
+            </span>
+
+            <div>
+              <strong>
+                Enviamos um link para
+                redefinição de senha.
+              </strong>
+
+              Esta é uma simulação do MVP:
+              nenhum e-mail real foi enviado.
+              Clique abaixo para continuar o
+              fluxo.
+            </div>
+          </div>
+
+          <button
+            type="button"
+            class="btn btn--primary btn--full recover-next-button"
+            (click)="irParaNovaSenha()"
+          >
+            Definir nova senha
+          </button>
+        </div>
+      }
+    </div>
+  </div>
+</div>

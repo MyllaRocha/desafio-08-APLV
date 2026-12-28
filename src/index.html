@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+
+  <title>Conecta APLV</title>
+
+  <base href="/">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, viewport-fit=cover"
+  >
+
+  <meta
+    name="description"
+    content="Plataforma informativa de apoio às famílias que convivem com APLV."
+  >
+
+  <link
+    rel="icon"
+    type="image/jpeg"
+    href="img/logo-aplv.jpg"
+  >
+</head>
+
+<body>
+  <app-root></app-root>
+
+  <!-- Plugin oficial do VLibras -->
+  <div vw class="enabled">
+    <div
+      vw-access-button
+      class="active"
+    ></div>
+
+    <div vw-plugin-wrapper>
+      <div
+        class="vw-plugin-top-wrapper"
+      ></div>
+    </div>
+  </div>
+
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+
+  <script>
+    window.addEventListener('load', function () {
+      if (window.VLibras) {
+        new window.VLibras.Widget(
+          'https://vlibras.gov.br/app'
+        );
+      }
+    });
+  </script>
+</body>
+</html>

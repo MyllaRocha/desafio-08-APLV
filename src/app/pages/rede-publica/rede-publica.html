@@ -1,0 +1,114 @@
+<section class="page-hero-simple container">
+  <span class="eyebrow">
+    Rede Pública
+  </span>
+
+  <h1>
+    Unidades de saúde e disponibilidade de
+    vacina
+  </h1>
+
+  <p>
+    Dados demonstrativos do protótipo.
+    Confirme sempre a disponibilidade
+    diretamente com a unidade.
+  </p>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="service-grid">
+      <article class="service-card">
+        <span class="tag tag--ok">
+          Vacina disponível — Tríplice Viral
+        </span>
+
+        <h3>
+          USF Capelinha de São Caetano
+        </h3>
+
+        <p class="loc">
+          São Caetano, Salvador — BA
+        </p>
+
+        <address>
+          Unidade de Saúde da Família
+        </address>
+
+        <button
+          type="button"
+          class="btn btn--ghost btn--sm"
+          (click)="
+            abrirMapa(
+              'USF Capelinha de São Caetano, Salvador, BA'
+            )
+          "
+        >
+          Ver localização
+        </button>
+      </article>
+
+      <article class="service-card">
+        <span class="tag tag--no">
+          Vacina indisponível — Tríplice Viral
+        </span>
+
+        <h3>
+          Multicentro de Saúde Liberdade
+          Professor Bezerra Lopes
+        </h3>
+
+        <p class="loc">
+          Liberdade, Salvador — BA
+        </p>
+
+        <address>
+          Multicentro de Saúde
+        </address>
+
+        <button
+          type="button"
+          class="btn btn--ghost btn--sm"
+          (click)="
+            abrirMapa(
+              'Multicentro de Saúde Liberdade Professor Bezerra Lopes, Salvador, BA'
+            )
+          "
+        >
+          Ver localização
+        </button>
+      </article>
+
+      <article class="service-card">
+        <span class="tag tag--ok">
+          Vacina disponível — Tríplice Viral
+        </span>
+
+        <h3>
+          UBS Clementino Fraga —
+          5º Centro de Saúde
+        </h3>
+
+        <p class="loc">
+          Barris, Salvador — BA
+        </p>
+
+        <address>
+          Unidade Básica de Saúde
+        </address>
+
+        <button
+          type="button"
+          class="btn btn--ghost btn--sm"
+          (click)="
+            abrirMapa(
+              'UBS Clementino Fraga 5º Centro de Saúde, Barris, Salvador, BA'
+            )
+          "
+        >
+          Ver localização
+        </button>
+      </article>
+    </div>
+  </div>
+</section>

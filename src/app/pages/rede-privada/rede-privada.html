@@ -1,0 +1,83 @@
+<section class="page-hero-simple container">
+  <span class="eyebrow">
+    Rede Privada
+  </span>
+
+  <h1>
+    Hospitais e laboratórios parceiros
+  </h1>
+
+  <p>
+    Dados demonstrativos do protótipo,
+    apresentados apenas para fins de
+    apresentação do MVP.
+  </p>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="service-grid">
+      <article class="service-card">
+        <h3>
+          Hospital Santa Izabel
+        </h3>
+
+        <p class="loc">
+          Salvador — BA
+        </p>
+
+        <address>
+          Referência hospitalar na região.
+        </address>
+
+        <button
+          type="button"
+          class="btn btn--ghost btn--sm"
+          (click)="
+            abrirMapa(
+              'Hospital Santa Izabel, Salvador, BA'
+            )
+          "
+        >
+          Ver localização
+        </button>
+      </article>
+
+      <article class="service-card">
+        <h3>
+          Labchecap
+        </h3>
+
+        <p class="loc">
+          São Caetano, Salvador — BA
+        </p>
+
+        <address>
+          Estrada de Campinas,
+          s/nº, Térreo
+          <br>
+
+          Ao lado da Drogaria São Paulo
+          <br>
+
+          São Caetano, Salvador — BA
+          <br>
+
+          CEP 40391-160
+        </address>
+
+        <button
+          type="button"
+          class="btn btn--ghost btn--sm"
+          (click)="
+            abrirMapa(
+              'Estrada de Campinas, s/nº, São Caetano, Salvador, BA, CEP 40391-160'
+            )
+          "
+        >
+          Ver localização
+        </button>
+      </article>
+    </div>
+  </div>
+</section>

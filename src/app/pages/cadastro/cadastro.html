@@ -1,0 +1,516 @@
+<div class="auth-shell">
+  <div class="auth-visual">
+    <div class="brand-mark">
+      <img
+        src="img/logo-aplv.jpg"
+        alt="Logo Conecta APLV"
+      >
+
+      <span>
+        Conecta APLV
+      </span>
+    </div>
+
+    <img
+      src="img/familia-inicial.png"
+      alt="Pais sorrindo com o bebê no colo, em um ambiente acolhedor."
+    >
+
+    <blockquote>
+      “Informação que acolhe,
+      cuidado que conecta.”
+    </blockquote>
+  </div>
+
+  <div class="auth-form-side">
+    <div class="auth-card auth-card--cadastro">
+      <h1>Criar conta</h1>
+
+      <p>
+        Cadastre-se para acessar todo o
+        conteúdo do Conecta APLV.
+      </p>
+
+      <div
+        class="pill-toggle"
+        role="tablist"
+        aria-label="Tipo de cadastro"
+      >
+        <button
+          type="button"
+          role="tab"
+          [attr.aria-selected]="
+            tipoPessoa === 'pf'
+          "
+          (click)="selecionarTipo('pf')"
+        >
+          Pessoa Física
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          [attr.aria-selected]="
+            tipoPessoa === 'pj'
+          "
+          (click)="selecionarTipo('pj')"
+        >
+          Pessoa Jurídica
+        </button>
+      </div>
+
+      <form
+        (ngSubmit)="cadastrar()"
+        novalidate
+      >
+        @if (tipoPessoa === 'pf') {
+          <div class="form-step is-active">
+            <div
+              class="field"
+              [class.is-invalid]="
+                formularioEnviado &&
+                !nomeCompleto.trim()
+              "
+            >
+              <label for="nomeCompleto">
+                Nome completo
+              </label>
+
+              <input
+                type="text"
+                id="nomeCompleto"
+                name="nomeCompleto"
+                required
+                [(ngModel)]="nomeCompleto"
+              >
+
+              <span class="field-error">
+                Este campo é obrigatório.
+              </span>
+            </div>
+
+            <div
+              class="field"
+              [class.is-invalid]="
+                formularioEnviado &&
+                !telefone.trim()
+              "
+            >
+              <label for="telefone">
+                Telefone
+              </label>
+
+              <input
+                type="tel"
+                id="telefone"
+                name="telefone"
+                placeholder="(00) 00000-0000"
+                required
+                [(ngModel)]="telefone"
+              >
+
+              <span class="field-error">
+                Este campo é obrigatório.
+              </span>
+            </div>
+
+            <div
+              class="field"
+              [class.is-invalid]="
+                formularioEnviado &&
+                !emailPFValido()
+              "
+              [class.is-valid]="
+                emailPFValido()
+              "
+            >
+              <label for="emailPF">
+                E-mail
+              </label>
+
+              <input
+                type="email"
+                id="emailPF"
+                name="emailPF"
+                required
+                [(ngModel)]="emailPF"
+              >
+
+              <span class="field-error">
+                Digite um e-mail válido.
+              </span>
+            </div>
+
+            <div
+              class="field"
+              [class.is-invalid]="
+                formularioEnviado &&
+                idadeCrianca === ''
+              "
+            >
+              <label for="idadeCrianca">
+                Idade da criança (meses)
+              </label>
+
+              <input
+                type="number"
+                id="idadeCrianca"
+                name="idadeCrianca"
+                min="0"
+                required
+                [(ngModel)]="idadeCrianca"
+              >
+
+              <span class="field-error">
+                Este campo é obrigatório.
+              </span>
+            </div>
+          </div>
+        } @else {
+          <div class="form-step is-active">
+            <div
+              class="field"
+              [class.is-invalid]="
+                formularioEnviado &&
+                !nomeEmpresa.trim()
+              "
+            >
+              <label for="nomeEmpresa">
+                Nome da empresa
+              </label>
+
+              <input
+                type="text"
+                id="nomeEmpresa"
+                name="nomeEmpresa"
+                required
+                [(ngModel)]="nomeEmpresa"
+              >
+
+              <span class="field-error">
+                Este campo é obrigatório.
+              </span>
+            </div>
+
+            <div
+              class="field"
+              [class.is-invalid]="
+                formularioEnviado &&
+                !cnpj.trim()
+              "
+            >
+              <label for="cnpj">
+                CNPJ
+              </label>
+
+              <input
+                type="text"
+                id="cnpj"
+                name="cnpj"
+                placeholder="00.000.000/0000-00"
+                required
+                [(ngModel)]="cnpj"
+              >
+
+              <span class="field-error">
+                Este campo é obrigatório.
+              </span>
+            </div>
+
+            <div
+              class="field"
+              [class.is-invalid]="
+                formularioEnviado &&
+                !telefoneEmpresa.trim()
+              "
+            >
+              <label for="telefoneEmpresa">
+                Telefone
+              </label>
+
+              <input
+                type="tel"
+                id="telefoneEmpresa"
+                name="telefoneEmpresa"
+                required
+                [(ngModel)]="telefoneEmpresa"
+              >
+
+              <span class="field-error">
+                Este campo é obrigatório.
+              </span>
+            </div>
+
+            <div
+              class="field"
+              [class.is-invalid]="
+                formularioEnviado &&
+                !emailPJValido()
+              "
+              [class.is-valid]="
+                emailPJValido()
+              "
+            >
+              <label for="emailPJ">
+                E-mail
+              </label>
+
+              <input
+                type="email"
+                id="emailPJ"
+                name="emailPJ"
+                required
+                [(ngModel)]="emailPJ"
+              >
+
+              <span class="field-error">
+                Digite um e-mail válido.
+              </span>
+            </div>
+
+            <div
+              class="field"
+              [class.is-invalid]="
+                formularioEnviado &&
+                !profissionalSaude.trim()
+              "
+            >
+              <label for="profissionalSaude">
+                Profissional da área da saúde
+              </label>
+
+              <input
+                type="text"
+                id="profissionalSaude"
+                name="profissionalSaude"
+                placeholder="Nome do profissional responsável"
+                required
+                [(ngModel)]="profissionalSaude"
+              >
+
+              <span class="field-error">
+                Este campo é obrigatório.
+              </span>
+            </div>
+
+            <div
+              class="field"
+              [class.is-invalid]="
+                formularioEnviado &&
+                !especialidade.trim()
+              "
+            >
+              <label for="especialidade">
+                Especialidade
+              </label>
+
+              <input
+                type="text"
+                id="especialidade"
+                name="especialidade"
+                required
+                [(ngModel)]="especialidade"
+              >
+
+              <span class="field-error">
+                Este campo é obrigatório.
+              </span>
+            </div>
+
+            <div
+              class="field"
+              [class.is-invalid]="
+                formularioEnviado &&
+                !crm.trim()
+              "
+            >
+              <label for="crm">
+                CRM
+              </label>
+
+              <input
+                type="text"
+                id="crm"
+                name="crm"
+                required
+                [(ngModel)]="crm"
+              >
+
+              <span class="field-error">
+                Este campo é obrigatório.
+              </span>
+            </div>
+
+            <div
+              class="field"
+              [class.is-invalid]="
+                formularioEnviado &&
+                !telefoneProfissional.trim()
+              "
+            >
+              <label for="telefoneProfissional">
+                Telefone profissional
+              </label>
+
+              <input
+                type="tel"
+                id="telefoneProfissional"
+                name="telefoneProfissional"
+                required
+                [(ngModel)]="telefoneProfissional"
+              >
+
+              <span class="field-error">
+                Este campo é obrigatório.
+              </span>
+            </div>
+
+            <div
+              class="field"
+              [class.is-invalid]="
+                formularioEnviado &&
+                !emailProfissionalValido()
+              "
+              [class.is-valid]="
+                emailProfissionalValido()
+              "
+            >
+              <label for="emailProfissional">
+                E-mail profissional
+              </label>
+
+              <input
+                type="email"
+                id="emailProfissional"
+                name="emailProfissional"
+                required
+                [(ngModel)]="emailProfissional"
+              >
+
+              <span class="field-error">
+                Digite um e-mail válido.
+              </span>
+            </div>
+          </div>
+        }
+
+        <div
+          class="field"
+          [class.is-invalid]="
+            senha.length > 0 &&
+            !senhaValida()
+          "
+          [class.is-valid]="
+            senhaValida()
+          "
+        >
+          <label for="senha">
+            Criar senha
+          </label>
+
+          <input
+            type="password"
+            id="senha"
+            name="senha"
+            required
+            autocomplete="new-password"
+            [(ngModel)]="senha"
+          >
+
+          <div
+            class="password-strength"
+            [attr.data-level]="
+              nivelSenha() || null
+            "
+          >
+            <span></span>
+          </div>
+
+          <span class="field-hint">
+            A senha deve ter pelo menos 8
+            caracteres, incluindo letras,
+            números e caracteres especiais.
+          </span>
+
+          <span class="field-error">
+            A senha não atende aos requisitos.
+          </span>
+        </div>
+
+        <div
+          class="field"
+          [class.is-invalid]="
+            confirmarSenha.length > 0 &&
+            !senhasIguais()
+          "
+          [class.is-valid]="
+            senhasIguais()
+          "
+        >
+          <label for="confirmarSenha">
+            Confirmar senha
+          </label>
+
+          <input
+            type="password"
+            id="confirmarSenha"
+            name="confirmarSenha"
+            required
+            autocomplete="new-password"
+            [(ngModel)]="confirmarSenha"
+          >
+
+          <span class="field-error">
+            As senhas não conferem.
+          </span>
+        </div>
+
+        <label class="checkbox-row">
+          <input
+            type="checkbox"
+            name="lgpdAceito"
+            [(ngModel)]="lgpdAceito"
+          >
+
+          <span>
+            Li e concordo com o Termo de
+            Privacidade e uso de dados.
+          </span>
+        </label>
+
+        @if (feedback) {
+          <div
+            class="cadastro-feedback"
+            [class.cadastro-feedback--sucesso]="
+              sucesso
+            "
+            role="alert"
+          >
+            {{ feedback }}
+          </div>
+        }
+
+        <button
+          type="submit"
+          class="btn btn--primary btn--full"
+          [disabled]="sucesso"
+        >
+          Finalizar cadastro
+        </button>
+
+        <div class="form-foot">
+          <span>
+            Já tem conta?
+
+            <a
+              class="link"
+              routerLink="/login"
+            >
+              Entrar
+            </a>
+          </span>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

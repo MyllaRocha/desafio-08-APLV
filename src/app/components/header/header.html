@@ -1,0 +1,268 @@
+<header class="site-header">
+  <a
+    class="skip-link"
+    href="#conteudo-principal"
+  >
+    Pular para o conteúdo
+  </a>
+
+  <div class="container header-inner">
+    <a
+      class="brand"
+      routerLink="/"
+      aria-label="Conecta APLV, página inicial"
+      (click)="fecharMenu()"
+    >
+      <img
+        src="img/logo-aplv.jpg"
+        alt="Logo Conecta APLV"
+        width="40"
+        height="40"
+      >
+
+      <span class="brand-text">
+        <strong>
+          Conecta APLV
+        </strong>
+
+        <small>
+          Informação que acolhe,
+          cuidado que conecta
+        </small>
+      </span>
+    </a>
+
+    <nav
+      class="main-nav"
+      aria-label="Navegação principal"
+    >
+      <ul role="list">
+        <li>
+          <a
+            routerLink="/"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{
+              exact: true
+            }"
+          >
+            Início
+          </a>
+        </li>
+
+        <li>
+          <a
+            routerLink="/rede-publica"
+            routerLinkActive="active"
+          >
+            Rede Pública
+          </a>
+        </li>
+
+        <li>
+          <a
+            routerLink="/rede-privada"
+            routerLinkActive="active"
+          >
+            Rede Privada
+          </a>
+        </li>
+
+        <li>
+          <a
+            routerLink="/especialidades"
+            routerLinkActive="active"
+          >
+            Especialidades
+          </a>
+        </li>
+
+        <li>
+          <a
+            routerLink="/aplv"
+            routerLinkActive="active"
+          >
+            APLV
+          </a>
+        </li>
+
+        <li>
+          <a
+            routerLink="/vacina"
+            routerLinkActive="active"
+          >
+            Vacinação
+          </a>
+        </li>
+
+        <li>
+          <a
+            routerLink="/rotulo-seguro"
+            routerLinkActive="active"
+          >
+            Rótulo Seguro
+          </a>
+        </li>
+
+        <li>
+          <a
+            routerLink="/contaminacao-cruzada"
+            routerLinkActive="active"
+          >
+            Contaminação Cruzada
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <app-menu-acessibilidade />
+
+      @if (authService.sessao()) {
+        <button
+          type="button"
+          class="btn btn--ghost btn--sm desktop-account-button"
+          (click)="logout()"
+        >
+          Sair
+        </button>
+      } @else {
+        <a
+          class="btn btn--ghost btn--sm desktop-account-button"
+          routerLink="/login"
+        >
+          Entrar
+        </a>
+
+        <a
+          class="btn btn--primary btn--sm desktop-account-button"
+          routerLink="/cadastro"
+        >
+          Cadastre-se
+        </a>
+      }
+
+      <button
+        type="button"
+        class="hamburger"
+        aria-controls="mobileNav"
+        aria-label="Abrir ou fechar menu"
+        [attr.aria-expanded]="menuAberto"
+        (click)="alternarMenu()"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+
+  <div
+    id="mobileNav"
+    class="mobile-nav"
+    [class.is-open]="menuAberto"
+  >
+    <nav aria-label="Navegação mobile">
+      <ul role="list">
+        <li>
+          <a
+            routerLink="/"
+            (click)="fecharMenu()"
+          >
+            Início
+          </a>
+        </li>
+
+        <li>
+          <a
+            routerLink="/rede-publica"
+            (click)="fecharMenu()"
+          >
+            Rede Pública
+          </a>
+        </li>
+
+        <li>
+          <a
+            routerLink="/rede-privada"
+            (click)="fecharMenu()"
+          >
+            Rede Privada
+          </a>
+        </li>
+
+        <li>
+          <a
+            routerLink="/especialidades"
+            (click)="fecharMenu()"
+          >
+            Especialidades
+          </a>
+        </li>
+
+        <li>
+          <a
+            routerLink="/aplv"
+            (click)="fecharMenu()"
+          >
+            APLV
+          </a>
+        </li>
+
+        <li>
+          <a
+            routerLink="/vacina"
+            (click)="fecharMenu()"
+          >
+            Vacinação
+          </a>
+        </li>
+
+        <li>
+          <a
+            routerLink="/rotulo-seguro"
+            (click)="fecharMenu()"
+          >
+            Rótulo Seguro
+          </a>
+        </li>
+
+        <li>
+          <a
+            routerLink="/contaminacao-cruzada"
+            (click)="fecharMenu()"
+          >
+            Contaminação Cruzada
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="mobile-account-actions">
+      @if (authService.sessao()) {
+        <button
+          type="button"
+          class="btn btn--primary btn--full"
+          (click)="logout()"
+        >
+          Sair
+        </button>
+      } @else {
+        <a
+          class="btn btn--primary btn--full"
+          routerLink="/cadastro"
+          (click)="fecharMenu()"
+        >
+          Cadastre-se
+        </a>
+
+        <a
+          class="btn btn--ghost btn--full"
+          routerLink="/login"
+          (click)="fecharMenu()"
+        >
+          Entrar
+        </a>
+      }
+    </div>
+  </div>
+</header>

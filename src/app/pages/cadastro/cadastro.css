@@ -1,0 +1,27 @@
+:host {
+  display: block;
+}
+
+.auth-card--cadastro {
+  max-width: 480px;
+}
+
+.cadastro-feedback {
+  margin-bottom: 1rem;
+
+  color: #c4426b;
+
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.cadastro-feedback--sucesso {
+  padding: 0.8rem 1rem;
+
+  color: var(--teal-deep);
+  background: var(--mint-soft);
+
+  border-radius: var(--radius-sm);
+
+  font-weight: 500;
+}

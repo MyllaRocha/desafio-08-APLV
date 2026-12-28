@@ -1,0 +1,16 @@
+:host {
+  display: block;
+}
+
+.recover-error {
+  margin-bottom: 1rem;
+
+  color: #c4426b;
+
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.recover-next-button {
+  margin-top: 1.4rem;
+}

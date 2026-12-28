@@ -1,0 +1,32 @@
+<div
+  class="toast-wrap"
+  aria-live="polite"
+  aria-atomic="false"
+>
+  @for (
+    notificacao of
+      notificacoesService
+        .notificacoes();
+    track notificacao.id
+  ) {
+    <div class="toast">
+      <span>
+        {{ notificacao.mensagem }}
+      </span>
+
+      <button
+        type="button"
+        class="toast-close"
+        aria-label="Fechar notificação"
+        (click)="
+          notificacoesService
+            .removerToast(
+              notificacao.id
+            )
+        "
+      >
+        ×
+      </button>
+    </div>
+  }
+</div>
